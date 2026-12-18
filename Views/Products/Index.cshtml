@@ -1,0 +1,28 @@
+﻿@model List<Product>
+@{
+    ViewData["Title"] = "Products";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Product Page</h1>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div>
+<form method="get">
+    <input name="search" placeholder="Search products" />
+    <button>Search</button>
+</form>
+@if (Model.Count == 0)
+{
+    <p>No products found.</p>
+}
+else
+{
+
+    @foreach (var product in Model)
+    {
+        <div>
+            <a asp-action="Details" asp-route-id="@product.Id">@product.Name</a>
+            <p>Price:@product.Price.ToString("C")</p>
+        </div>
+    }
+}

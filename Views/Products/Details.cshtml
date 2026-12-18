@@ -1,0 +1,10 @@
+@model Product
+@{
+    ViewData["Title"] = Model.Name;
+}
+<div>
+    <h1>@Model.Name</h1>
+    <p>Price: @Model.Price.ToString("C")</p>
+    <p>Description: @Model.Description</p>
+    <p>Category: @Model.Category</p>
+</div>
